@@ -8,9 +8,10 @@ import Layout from "./components/layout";
 import Dashboard from "./components/pages/dashboard";
 import Product from "./components/pages/product";
 import Orders from "./components/pages/order";
+import Users from "./components/pages/users";
 import "./App.css";
 
-
+ 
 function App() {
   return (
     <AuthProvider>
@@ -24,6 +25,7 @@ function App() {
               <Route path="/dashboard" element={<Dashboard />} />
               <Route path="/product" element={<Product />} />
               <Route path="/order" element={<Orders />} />
+              <Route path="/user" element={<Users />} />
             </Route>
           </Route>
         </Routes>

@@ -15,6 +15,11 @@ export default function Products() {
   return (
     <div className="bg-gray-100 p-4 ">
       <h2>Products</h2>
+      <input
+        placeholder="Search…"
+        value={q}
+        onChange={(e) => setQ(e.target.value)}
+      />
       {adding || editing ? (
         <ProductForm
           key={editing?.id ?? "new"}
@@ -35,12 +40,6 @@ export default function Products() {
         </button>
       )}
 
-      <input
-        placeholder="Search…"
-        value={q}
-        onChange={(e) => setQ(e.target.value)}
-      />
-
       {loading ? (
         <p>Loading…</p>
       ) : shown.length === 0 ? (
@@ -48,28 +47,20 @@ export default function Products() {
       ) : (
         <div className="grid">
           {shown.map((p) => (
-            <div className="card" key={p.id}>
-              {p.image && <img src={p.image} alt={p.title} className="thumb" />}
-              <h3>{p.title}</h3>
-              <p>{p.description}</p>
-              <b>Price. GHS {p.price}</b> · Stock: {p.stock}
-              <div className="row">
-                <button
-                  className="bg-blue-500 text-white py-2 px-4 rounded"
-                  onClick={() => setEditing(p)}
-                >
-                  Edit
-                </button>
-                <button
-                  className="bg-red-500 text-white py-2 px-4 rounded"
-                  onClick={() => {
-                    if (confirm(`Delete ${p.title}?`)) del(p.id);
-                  }}
-                >
-                  Delete
-                </button>
-              </div>
+            <div className="card item-card" key={p.id}>
+             {p.image ? (
+             <img src={p.image} alt={p.title} className="thumb" />
+              ) : (
+             <div className="thumb empty" />
+                )}
+             <h3>{p.title}</h3>
+             <p className="clamp">{p.description}</p>
+             <div><b>Rs. {p.price}</b> · Stock: {p.stock}</div>
+            <div className="row push">
+                <button onClick={() => setEditing(p)}>Edit</button>
+                <button onClick={() => { if (confirm(`Delete ${p.title}?`)) del(p.id); }}>Delete</button>
             </div>
+         </div>
           ))}
         </div>
       )}

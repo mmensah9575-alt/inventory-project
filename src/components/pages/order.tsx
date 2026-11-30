@@ -31,8 +31,8 @@ export default function Orders() {
 
   return (
     <>
-      <h2>Orders</h2>
-      <form className="card row" onSubmit={submit}>
+      <h2 className="m-2 text-2xl">Orders</h2>
+      <form className="card row order-form" onSubmit={submit}>
         <select
           value={productId}
           onChange={(e) => setProductId(e.target.value)}
@@ -63,24 +63,25 @@ export default function Orders() {
           required
         />
         <button
-          className="bg-blue-500 w-sm ml-3 h-11 text-white py-2 px-4 rounded"
+          className="bg-blue-500 w-75 m-3 h-11 text-white py-2 px-4 rounded"
           type="submit"
         >
           Place order
         </button>
       </form>
       {error && <p style={{ color: "#dc2626" }}>{error}</p>}
-      
 
       <div className="grid">
         {sorted.map((o) => (
-          <div className="card" key={o.id}>
+          <div className="card order-card" key={o.id}>
             <h3>{title(o.productId)}</h3>
-            <b>GHS {`${o.price * o.quantity}`}</b> · Qty: {`${o.quantity}`}
-            <p>
+            <div>
+              <b>Rs. {o.price * o.quantity}</b> · Qty: {o.quantity}
+            </div>
+            <p className="clamp">
               {o.buyerName} · {o.buyerPhone}
             </p>
-            <small>{new Date(o.date).toLocaleString()}</small>
+            <small className="push">{new Date(o.date).toLocaleString()}</small>
           </div>
         ))}
       </div>

@@ -22,13 +22,13 @@ export default function Signup() {
   return (
     <div className="logins">
       <form onSubmit={submit}>
-        <div className="text-xl">Create your account</div>
+        <div className="text-xl text-blue-800">Create your account</div>
         <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Full name" required />
         <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" required />
         <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Password" required />
         {error && <p>{error}</p>}
-        <button type="submit">Sign up</button>
-        <p>Have an account? <Link to="/login">Log in</Link></p>
+        <button className="w-40 h-10 rounded-2xl" type="submit">Sign up</button>
+        <p>Have an account? <Link className="text-blue-800" to="/login">Log in</Link></p>
       </form>
     </div>
   );

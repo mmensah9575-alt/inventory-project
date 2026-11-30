@@ -36,7 +36,7 @@ export default function ProductForm({ initial, onSave, onCancel }: Props) {
   };
 
   return (
-    <form className="card row" onSubmit={submit}>
+    <form className="card row tgeuyuyg" onSubmit={submit}>
       <input
         value={title}
         onChange={(e) => setTitle(e.target.value)}
@@ -68,14 +68,14 @@ export default function ProductForm({ initial, onSave, onCancel }: Props) {
       <input type="file" accept="image/*" onChange={pickImage} />
       <button
         type="submit"
-        className="bg-blue-500 w-sm ml-3 h-11 text-white py-2 px-4 rounded"
+        className="bg-blue-500 w-80 ml h-11 text-white py-2 px-4 rounded"
       >
         {initial ? "Save changes" : "Add"}
       </button>
       <button
         type="button"
         onClick={onCancel}
-        className="bg-blue-500 w-sm ml-3 h-11 text-white py-2 px-4 rounded"
+        className="bg-blue-500 w-80 ml h-11 text-white py-2 px-4 rounded"
       >
         Cancel
       </button>

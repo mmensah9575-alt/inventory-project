@@ -46,7 +46,7 @@ function Login() {
         >
           Login
         </button>
-        <p>No account? <Link to="/signup">Create one</Link></p>
+        <p>No account? <Link className="text-blue-700" to="/signup">Create one</Link></p>
       </form>
     </div>
   );
