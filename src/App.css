@@ -246,6 +246,16 @@ main {
 .image-two {
     background-image: url('../public/32ad6cf8a223d3e34c5221d37247d2a1-removebg-preview.png');
 }
+@media(max-width: 768px){
+ 
+  .image-one{
+    width: 100%;
+  }
+  .image-two{
+    display: none;
+    background-image: none;
+  }
+}
 
 
 
